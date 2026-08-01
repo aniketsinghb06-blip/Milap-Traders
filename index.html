@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milap Traders | Wholesale Supplier</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, rgba(247, 199, 91, 0.14), transparent 32%),
+        linear-gradient(180deg, #f8f2e9 0%, #f3efe7 100%);
+      color: #1e1e1e;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #0d5e2d 0%, #0f6b38 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 8px 24px rgba(13, 94, 45, 0.18);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 1.3rem;
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .brand-mark {
+      width: 110px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.2));
+      background: transparent;
+      padding: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, #f7d477 0%, #f0bb36 100%);
+      color: #1b1b1b;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(240, 187, 54, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px rgba(240, 187, 54, 0.34);
+    }
+
+    .hero {
+      position: relative;
+      width: min(100%, 1500px);
+      margin: 24px auto 0;
+      min-height: 560px;
+      background: url('DaalLogo.png') center center / cover no-repeat;
+      border-radius: 30px;
+      border: 4px solid rgba(13, 71, 39, 0.9);
+      box-shadow: 0 22px 36px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.16), rgba(0,0,0,0.06));
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(255,255,255,0.06));
+      pointer-events: none;
+    }
+
+    .tagline-bar {
+      padding: 18px 20px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
+    }
+
+    .tagline-bar img {
+      width: min(72%, 920px);
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));
+    }
+
+    .stats {
+      background: rgba(255, 255, 255, 0.35);
+      padding: 26px 0 10px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: linear-gradient(180deg, #fff 0%, #f7f3eb 100%);
+      border-radius: 18px;
+      padding: 22px 16px;
+      border: 1px solid rgba(13, 94, 45, 0.12);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+    }
+
+    .stat-box strong {
+      display: block;
+      color: #0d5e2d;
+      font-size: clamp(1.5rem, 2vw, 2.2rem);
+      margin-bottom: 6px;
+    }
+
+    .stat-box span {
+      font-size: 0.95rem;
+      color: #444;
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+      color: #0d5e2d;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f9f5ef 100%);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(13, 94, 45, 0.08);
+    }
+
+    .about-card p {
+      color: #494949;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    .about-img {
+      min-height: 320px;
+      border-radius: 22px;
+      background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.12)),
+        url('https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(13, 94, 45, 0.06);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 32px rgba(0,0,0,0.12);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-card h3 {
+      padding: 18px 18px 8px;
+      color: #123d24;
+      font-size: 1.18rem;
+    }
+
+    .product-card p {
+      padding: 0 18px 20px;
+      color: #595959;
+      font-size: 0.95rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f9f5ef 100%);
+      border-radius: 18px;
+      padding: 26px 18px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+      border: 1px solid rgba(13, 94, 45, 0.06);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #eaf7ee 0%, #dfeee2 100%);
+      color: #0d5e2d;
+      font-size: 1.7rem;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.7);
+    }
+
+    .feature-box h4 {
+      color: #123d24;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .feature-box p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-card, .contact-info {
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      padding: 28px;
+    }
+
+    .contact-card p,
+    .contact-info p {
+      color: #4b4b4b;
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+      color: #1b1b1b;
+      font-weight: 600;
+    }
+
+    .contact-item .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #edf7ef;
+      color: #0d5e2d;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      background: #0d5e2d;
+      color: #fff;
+      text-align: center;
+      padding: 22px 18px;
+      margin-top: 60px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .about,
+      .contact-wrap,
+      .product-grid,
+      .features-grid,
+      .stats-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 16px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .about,
+      .contact-wrap,
+      .product-grid,
+      .features-grid,
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: 300px;
+        border-radius: 20px;
+      }
+
+      .tagline-logo {
+        width: 90%;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <img src="logo.png" alt="Milap Traders Logo" class="brand-mark" />
+        <div class="brand-wrap">
+          <span class="brand-name">Milap Traders</span>
+          <span class="brand-tag">Wholesale Grains &amp; Essentials</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/919770039797" target="_blank" rel="noopener noreferrer" class="nav-btn">Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Milap Traders banner"></section>
+
+    <section class="tagline-bar" aria-label="Milap Traders tagline section">
+      <img src="Tagline.png" alt="Milap Traders tagline" />
+    </section>
+
+    <section class="stats">
+      <div class="container stats-row">
+        <div class="stat-box">
+          <strong>10+</strong>
+          <span>Years of Trust</span>
+        </div>
+        <div class="stat-box">
+          <strong>5000+</strong>
+          <span>Wholesale Orders</span>
+        </div>
+        <div class="stat-box">
+          <strong>50+</strong>
+          <span>Products</span>
+        </div>
+        <div class="stat-box">
+          <strong>24/7</strong>
+          <span>Support</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About Us</h2>
+        <div class="about">
+          <div class="about-card">
+            <p>Milap Traders is a wholesale supplier of premium food grains, dals, pulses, poha, atta, and daily grocery essentials. We are committed to delivering quality, freshness, and value to households, retailers, and food businesses across the region.</p>
+            <p>With a customer-first approach and honest pricing, we aim to become the trusted source for reliable bulk supply and timely delivery.</p>
+            <a href="#contact" class="nav-btn">Get in Touch</a>
+          </div>
+          <div class="about-img" aria-label="Grain products"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <h2 class="section-title">Our Products</h2>
+        <div class="product-grid">
+          <article class="product-card">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80" alt="Premium Rice" />
+            <h3>Premium Rice</h3>
+            <p>Fresh grains for daily meals and family needs.</p>
+          </article>
+
+          <article class="product-card">
+            <img src="https://cpimg.tistatic.com/07054347/b/4/12-Types-Lentils.jpg" alt="Dal" />
+            <h3>Dal</h3>
+            <p>High-quality pulses sourced for taste, nutrition, and value.</p>
+          </article>
+
+          <article class="product-card">
+            <img src="https://media.istockphoto.com/id/175474429/photo/white-dried-grams.jpg?s=612x612&w=0&k=20&c=Lcj22ohRHzaweLlXKFxx-uKmGiIGh7u4cg-QN8CNSDk=" alt="Chole" />
+            <h3>Chole</h3>
+            <p>Reliable bulk supply of clean and healthy chole grains.</p>
+          </article>
+
+          <article class="product-card">
+            <img src="https://5.imimg.com/data5/SELLER/Default/2023/7/325582039/WM/CA/AB/181236178/poha-500x500.jpg" alt="Poha" />
+            <h3>Poha</h3>
+            <p>Soft and hygienic poha for quick, convenient meals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon">✔</div>
+            <h4>Premium Quality</h4>
+            <p>Carefully sourced products for consistent taste and reliability.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">₹</div>
+            <h4>Wholesale Pricing</h4>
+            <p>Best value for bulk purchase and repeat business customers.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🚚</div>
+            <h4>Fast Delivery</h4>
+            <p>Timely supply to keep your store and home stocked.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🤝</div>
+            <h4>Trusted Supplier</h4>
+            <p>Strong reputation for transparency, service, and consistency.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-wrap">
+          <div class="contact-card">
+            <p>We are ready to serve wholesale buyers, retailers, and households with quality grains and daily staples.</p>
+            <div class="contact-item"><span class="icon">☎</span><span>+91-9770039797 (Aniket Singh Bhadouriya)</span></div>
+            <div class="contact-item"><span class="icon">☎</span><span>+91-7974633538 (Abhishek Singh Bhadouriya)</span></div>
+            <div class="contact-item"><span class="icon">✉</span><span>info@milaptraders.in</span></div>
+          </div>
+
+          <div class="contact-info">
+            <p><strong>Address</strong></p>
+            <div class="contact-item"><span class="icon">⌖</span><span>142, Saraswati Nagar, University Road, Gwalior (M.P) - 474011</span></div>
+            <a href="https://wa.me/919770039797" target="_blank" rel="noopener noreferrer" class="nav-btn">WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Milap Traders | All Rights Reserved
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/919770039797" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</body>
+</html>
